@@ -12,8 +12,8 @@ This guide covers environment setup, dataset placement, fast verification (no ra
 ### Clone & Create Virtual Environment
 
 ```bash
-git clone https://github.com/<USERNAME>/<REPO_NAME>.git
-cd <REPO_NAME>
+git clone https://github.com/Dibo-world/hybrid-retrieve-rank-recsys.git
+cd hybrid-retrieve-rank-recsys
 ```
 
 **Windows (PowerShell):**

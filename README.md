@@ -169,7 +169,7 @@ If you find this repository useful in your research, please cite:
   author  = {<Author Names>},
   journal = {IEEE Access},
   year    = {2026},
-  note    = {Code repository: https://github.com/<USERNAME>/<REPO_NAME>}
+  note    = {Code repository: https://github.com/Dibo-world/hybrid-retrieve-rank-recsys}
 }
 ```
 
