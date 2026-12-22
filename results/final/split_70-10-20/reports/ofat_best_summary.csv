@@ -1,0 +1,9 @@
+panel_order,param_group,param_name,param_label,base_value,selected_best_value,changed_from_base,seed_count,base_val_ndcg_at_50,best_val_ndcg_at_50,delta_ndcg_at_50,best_val_recall_at_50,best_val_coverage_at_50
+1,ALS,als_factors,ALS Factors,128,128,False,1,0.22528414,0.22528414,0,0.310891485,0.161252565
+2,ALS,als_alpha,ALS Alpha,4,4,False,1,0.22528414,0.22528414,0,0.310891485,0.161252565
+3,ALS,als_regularization,ALS Regularization,0.02,0.3,True,1,0.22528414,0.225915605,0.000631464751,0.310891485,0.161124295
+4,GNN,gnn_embedding_dim,GNN Embedding Dim,64,128,True,1,0.22528414,0.225539675,0.000255535281,0.302592109,0.163048358
+5,GNN,gnn_layers,GNN Layers,3,2,True,1,0.22528414,0.225950391,0.000666251699,0.309376333,0.164170729
+6,GNN,gnn_learning_rate,GNN Learning Rate,0.01,0.01,False,1,0.22528414,0.22528414,0,0.310891485,0.161252565
+7,Retrieve,ensemble_alpha,Ensemble α (ALS+BPR),0.5,0.5,False,3,0.225612827,0.225612827,0,0.307588445,0.15857491
+8,Fusion,fusion_ret_weight,Fusion Weight (Ret vs GNN),0.5,0.5,False,3,0.225612827,0.225612827,0,0.307588445,0.15857491

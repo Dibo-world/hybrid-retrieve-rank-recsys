@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Score Fusion Component Ablation at K=50}
+\label{tab:fusion_components}
+\begin{tabular}{lrrrrr}
+\toprule
+Variant & Ret Weight & GNN Weight & NDCG@50 & Recall@50 & Coverage@50 \\
+\midrule
+ALS+BPR Only & 1.00 & 0.00 & 0.0750 & 0.1171 & 0.1438 \\
+Hybrid (1:1) & 0.50 & 0.50 & 0.0816 & 0.1268 & 0.1646 \\
+LightGCN Only & 0.00 & 1.00 & 0.0753 & 0.1219 & 0.1908 \\
+Ret 0.7 + GNN 0.3 & 0.70 & 0.30 & 0.0801 & 0.1250 & 0.1542 \\
+\bottomrule
+\end{tabular}
+\end{table}

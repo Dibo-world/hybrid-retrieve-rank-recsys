@@ -1,0 +1,108 @@
+{
+  "finished_at_utc": "2026-12-21T05:44:23.986750+00:00",
+  "graph_variant": "graph_ui_item_category",
+  "run_id": "final",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "split_config": "70-10-20",
+  "stage_timings": [
+    {
+      "elapsed_seconds": 47.59481709997635,
+      "stage": "preprocess"
+    },
+    {
+      "elapsed_seconds": 263.7615358000039,
+      "seed": 42,
+      "stage": "retrieve"
+    },
+    {
+      "elapsed_seconds": 782.5525420000195,
+      "graph_variant": "graph_ui_item_category",
+      "seed": 42,
+      "stage": "rank"
+    },
+    {
+      "elapsed_seconds": 22.0559091999894,
+      "seed": 42,
+      "stage": "model_comparison"
+    },
+    {
+      "elapsed_seconds": 8.732059500005562,
+      "seed": 42,
+      "stage": "inventory_eval"
+    },
+    {
+      "elapsed_seconds": 29.358417899988126,
+      "seed": 42,
+      "stage": "final_test"
+    },
+    {
+      "elapsed_seconds": 258.78564149996964,
+      "seed": 43,
+      "stage": "retrieve"
+    },
+    {
+      "elapsed_seconds": 1143.0775826000026,
+      "graph_variant": "graph_ui_item_category",
+      "seed": 43,
+      "stage": "rank"
+    },
+    {
+      "elapsed_seconds": 21.70421360002365,
+      "seed": 43,
+      "stage": "model_comparison"
+    },
+    {
+      "elapsed_seconds": 8.448241600010078,
+      "seed": 43,
+      "stage": "inventory_eval"
+    },
+    {
+      "elapsed_seconds": 28.524604599981103,
+      "seed": 43,
+      "stage": "final_test"
+    },
+    {
+      "elapsed_seconds": 258.26724600000307,
+      "seed": 44,
+      "stage": "retrieve"
+    },
+    {
+      "elapsed_seconds": 217.89311899995664,
+      "graph_variant": "graph_ui_item_category",
+      "seed": 44,
+      "stage": "rank"
+    },
+    {
+      "elapsed_seconds": 21.946659400011413,
+      "seed": 44,
+      "stage": "model_comparison"
+    },
+    {
+      "elapsed_seconds": 8.378327299957164,
+      "seed": 44,
+      "stage": "inventory_eval"
+    },
+    {
+      "elapsed_seconds": 28.73175109998556,
+      "seed": 44,
+      "stage": "final_test"
+    },
+    {
+      "elapsed_seconds": 6701.080959999992,
+      "stage": "sensitivity"
+    },
+    {
+      "elapsed_seconds": 6.416073500004131,
+      "stage": "verify_artifacts"
+    },
+    {
+      "elapsed_seconds": 6.343428699998185,
+      "stage": "plot"
+    }
+  ],
+  "total_elapsed_seconds": 9863.653318599972
+}

@@ -1,0 +1,10 @@
+stage,model,loss,ablation,seed_count,elapsed_seconds_mean,elapsed_seconds_std
+final_test,all_5_models,loss_infonce,final_test,3,27.4074606,0.409964852
+inventory_cutoff_on,Hybrid,loss_infonce,cutoff_snapshot_on,3,0.218023233,0.00468244946
+inventory_total,Hybrid,loss_infonce,cutoff_snapshot,3,6.92697527,0.160699745
+model_comparison,all_5_models,loss_infonce,validation_comparison,3,20.5345796,0.157201991
+retrieve_score_fusion_build,ALS+BPR,,score_fusion,3,0.3383975,0.0278734411
+retrieve_total_candidate_stage,ALS+BPR,,score_fusion_and_controls,3,8.35797203,0.188192605
+train_als,ALS,,,3,173.050396,1.82510315
+train_bpr,BPR,,,3,48.4730171,3.28321424
+train_gnn,LightGCN,loss_infonce,graph_ui_item_category,3,713.584404,466.336167

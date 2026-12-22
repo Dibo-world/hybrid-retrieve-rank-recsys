@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Retrieval Strategy Comparison at Budget K=500 (Warm Users)}
+\label{tab:retrieval_ablation}
+\begin{tabular}{lrrrr}
+\toprule
+Strategy & Ratio & Candidate Recall@50 & NDCG@50 & Recall@50 \\
+\midrule
+ALS Only & 100:0 & 0.1774 & 0.0621 ± 0.0003 & 0.1125 ± 0.0028 \\
+BPR Only & 0:100 & 0.1252 & 0.0737 ± 0.0003 & 0.1041 ± 0.0041 \\
+ScoreFusion & 50:50 & 0.1688 & 0.0816 ± 0.0002 & 0.1268 ± 0.0044 \\
+\bottomrule
+\end{tabular}
+\end{table}
