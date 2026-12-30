@@ -200,12 +200,13 @@ def _model_runtimes_from_timing(timing_df: pd.DataFrame) -> dict[str, float]:
     t_bpr = by_stage.get("train_bpr", 0.0)
     t_ret = by_stage.get("retrieve_score_fusion_build", 0.0)
     t_gnn = by_stage.get("train_gnn", 0.0)
+    t_inv = by_stage.get("inventory_cutoff_on", 0.0)
     return {
         "ALS": t_als,
         "BPR": t_bpr,
         "ALS+BPR": t_als + t_bpr + t_ret,
         "LightGCN": t_gnn,
-        "Hybrid": t_als + t_bpr + t_ret + t_gnn,
+        "Hybrid": t_als + t_bpr + t_ret + t_gnn + t_inv,
     }
 
 
@@ -217,13 +218,15 @@ def plot_fig2_model_comparison(
     scope: str = "warm_users",
     protocol: str = "shared_candidate",
 ) -> list[Path]:
-    """Fig. 2: 5-model Baseline & Hybrid Comparison (NDCG@K, Recall@K, Total Runtime)."""
+    """Fig. 2: 5-model Baseline & Hybrid (with Inventory gamma=1.5) Comparison."""
     summary_df = pd.read_csv(reports_dir / "final_test_model_summary.csv")
     timing_df = (
         pd.read_csv(reports_dir / "timing_summary.csv")
         if (reports_dir / "timing_summary.csv").is_file()
         else pd.DataFrame()
     )
+    inv_test_path = reports_dir / "inventory_test_paired_summary.csv"
+    inv_test_df = pd.read_csv(inv_test_path) if inv_test_path.is_file() else pd.DataFrame()
     sub = summary_df.loc[
         (summary_df["comparison_protocol"] == protocol)
         & (summary_df["scope"] == scope)
@@ -237,6 +240,19 @@ def plot_fig2_model_comparison(
     rec_means, rec_stds = [], []
     time_vals = []
     for m in model_order:
+        if m == "Hybrid" and not inv_test_df.empty:
+            inv_sub = inv_test_df.loc[
+                (inv_test_df["scope"] == scope) & (inv_test_df["k"] == int(primary_k))
+            ]
+            r_inv_n = inv_sub.loc[inv_sub["metric"] == "ndcg"]
+            r_inv_r = inv_sub.loc[inv_sub["metric"] == "recall"]
+            if not r_inv_n.empty and not r_inv_r.empty:
+                ndcg_means.append(float(r_inv_n["on_mean"].iloc[0]))
+                ndcg_stds.append(float(r_inv_n["on_std"].iloc[0]))
+                rec_means.append(float(r_inv_r["on_mean"].iloc[0]))
+                rec_stds.append(float(r_inv_r["on_std"].iloc[0]))
+                time_vals.append(float(runtimes.get(m, 0.0)))
+                continue
         r_ndcg = sub.loc[(sub["model"] == m) & (sub["metric"] == "ndcg")]
         r_rec = sub.loc[(sub["model"] == m) & (sub["metric"] == "recall")]
         ndcg_means.append(float(r_ndcg["mean"].iloc[0]) if not r_ndcg.empty else 0.0)
